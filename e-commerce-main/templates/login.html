@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+{% block content %}
+<div class="auth-layout">
+    <div class="auth-card">
+        <p class="eyebrow">Welcome back</p>
+        <h1 class="auth-card__title">Sign in</h1>
+        <p class="auth-card__subtitle">Use the email and password you registered with.</p>
+        <form id="form2" class="stack-form">
+            <label class="stack-form__field">
+                <span class="stack-form__label">Email</span>
+                <input id="email" type="email" name="email" class="input-text" placeholder="you@example.com" autocomplete="username">
+            </label>
+            <label class="stack-form__field">
+                <span class="stack-form__label">Password</span>
+                <input id="pass" type="password" class="input-text" placeholder="Enter password" autocomplete="current-password">
+            </label>
+            <input type="submit" class="btn btn-primary btn--wide" value="Login">
+        </form>
+        <p class="auth-card__footer">New here? <a href="{{ request.url_for('signup') }}">Create an account</a></p>
+    </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+    var homeUrl = "{{ request.url_for('home') }}";
+    document.querySelector("form").addEventListener("submit", loginFun);
+    var regdUsers = JSON.parse(localStorage.getItem("userCreds") || "null");
+    if (!regdUsers) {
+        regdUsers = [];
+    }
+
+    function loginFun(e) {
+        e.preventDefault();
+        var enteredEmail = document.querySelector("#email").value;
+        var enteredPass = document.querySelector("#pass").value;
+
+        if (enteredEmail === "" || enteredPass === "") {
+            showToast("Enter email and password", { variant: "info" });
+        } else {
+            var flag = false;
+            for (var i = 0; i < regdUsers.length; i++) {
+                if (regdUsers[i].email === enteredEmail && regdUsers[i].password === enteredPass) {
+                    flag = true;
+                    showToast("Welcome back!", { variant: "success" });
+                    setTimeout(function () {
+                        window.location.href = homeUrl;
+                    }, 600);
+                    break;
+                }
+            }
+            if (!flag) {
+                showToast("Invalid email or password", { variant: "error" });
+            }
+        }
+    }
+</script>
+{% endblock %}

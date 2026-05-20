@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<section class="hero" aria-labelledby="hero-title">
+    <div class="hero__grid">
+        <div class="hero__copy">
+            <p class="eyebrow">Curated picks · Easy checkout</p>
+            <h1 id="hero-title">Style that moves with you</h1>
+            <p class="lead">Welcome to {{ site.full_name }} — browse men’s and women’s collections, filter by brand, and checkout in a few taps.</p>
+            <div class="hero__actions">
+                <a class="btn btn-primary" href="{{ request.url_for('men') }}">Shop Men</a>
+                <a class="btn btn-secondary" href="{{ request.url_for('women') }}">Shop Women</a>
+            </div>
+            <ul class="hero__stats" role="list">
+                <li><strong>36+</strong><span>Men’s styles</span></li>
+                <li><strong>20+</strong><span>Women’s styles</span></li>
+                <li><strong>30%</strong><span>Promo with code</span></li>
+            </ul>
+        </div>
+        <div class="hero__visual">
+            <div class="hero__frame">
+                <img class="hero-img" src="https://www.cloudways.com/blog/wp-content/uploads/Ecommerce-landing-page-examples.jpg" alt="E-commerce storefront inspiration" width="1200" height="800" loading="eager">
+            </div>
+        </div>
+    </div>
+</section>
+<section class="feature-strip" aria-label="Highlights">
+    <div class="feature-strip__inner">
+        <div class="feature-pill">
+            <span class="feature-pill__icon" aria-hidden="true">◇</span>
+            <div>
+                <p class="feature-pill__title">Sort &amp; filter</p>
+                <p class="feature-pill__text">Price, name, and brand on listing pages</p>
+            </div>
+        </div>
+        <div class="feature-pill">
+            <span class="feature-pill__icon" aria-hidden="true">✦</span>
+            <div>
+                <p class="feature-pill__title">Saved cart</p>
+                <p class="feature-pill__text">Your bag stays in the browser</p>
+            </div>
+        </div>
+        <div class="feature-pill">
+            <span class="feature-pill__icon" aria-hidden="true">◎</span>
+            <div>
+                <p class="feature-pill__title">Demo checkout</p>
+                <p class="feature-pill__text">Practice flow with OTP step</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

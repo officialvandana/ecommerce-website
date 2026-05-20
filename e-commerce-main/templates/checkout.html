@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Checkout{% endblock %}
+{% block content %}
+<div class="auth-layout">
+    <div class="auth-card auth-card--wide">
+        <p class="eyebrow">Step 1 of 2</p>
+        <h1 class="auth-card__title">Payment details</h1>
+        <form id="form2" class="stack-form">
+            <label class="stack-form__field">
+                <span class="stack-form__label">Card number</span>
+                <input id="cardNum" type="text" name="cardNumber" class="input-text" maxlength="16" autocomplete="cc-number" placeholder="e.g. 1234">
+            </label>
+            <label class="stack-form__field">
+                <span class="stack-form__label">CVV</span>
+                <input id="ccv" type="password" name="ccv" class="input-text" autocomplete="cc-csc" maxlength="4" placeholder="e.g. 1234">
+            </label>
+            <label class="stack-form__field">
+                <span class="stack-form__label">Expiry</span>
+                <input id="exp" type="month" name="month" class="input-text">
+            </label>
+            <label class="stack-form__field">
+                <span class="stack-form__label">Name on card</span>
+                <input id="name" type="text" class="input-text" placeholder="As printed on card">
+            </label>
+            <p class="form-hint">Demo: card <strong>1234</strong>, CVV <strong>1234</strong>, expiry <strong>May 2022</strong> (2022-05).</p>
+            <input id="sendOtp" type="submit" class="btn btn-primary btn--wide" value="Send OTP">
+        </form>
+    </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+    var otpUrl = "{{ request.url_for('otp') }}";
+    document.querySelector("#form2").addEventListener("submit", crossCheck);
+
+    function crossCheck(e) {
+        e.preventDefault();
+        var cardNum = document.querySelector("#cardNum").value;
+        var ccv = document.querySelector("#ccv").value;
+        var expiry = document.querySelector("#exp").value;
+
+        if (cardNum === "424242424242" && ccv === "1234" && expiry === "2026-05") {
+            showToast("OTP sent — check your phone", { variant: "success" });
+            setTimeout(function () {
+                window.location.href = otpUrl;
+            }, 650);
+        } else {
+            showToast("Please check your card details", { variant: "error" });
+            setTimeout(function () {
+                window.location.reload();
+            }, 1800);
+        }
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Home{% endblock %} · {{ site.full_name }}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ request.url_for('static', path='css/main.css') }}">
+    {% block head_extra %}{% endblock %}
+</head>
+<body>
+    <div class="site-bg" aria-hidden="true"></div>
+    {% block navbar %}
+    <header class="site-header">
+        <nav class="nav-inner" aria-label="Primary navigation">
+            <a class="brand" href="{{ request.url_for('home') }}">{{ site.line1 }} <span>{{ site.line2 }}</span></a>
+            <ul class="nav-links">
+                <li><a href="{{ request.url_for('men') }}">Men</a></li>
+                <li><a href="{{ request.url_for('women') }}">Women</a></li>
+                <li><a href="{{ request.url_for('signup') }}">Sign up</a></li>
+                <li><a href="{{ request.url_for('login') }}">Login</a></li>
+                <li><a class="btn btn-primary nav-cart-btn" href="{{ request.url_for('cart') }}">Cart</a></li>
+            </ul>
+        </nav>
+    </header>
+    {% endblock %}
+    <main class="page-main" id="main-content">
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <p class="footer-brand">{{ site.full_name }}</p>
+            <p class="footer-meta">{{ site.footer_tagline }}</p>
+            <div class="footer-links">
+                <a href="{{ request.url_for('men') }}">Men</a>
+                <a href="{{ request.url_for('women') }}">Women</a>
+                <a href="{{ request.url_for('cart') }}">Cart</a>
+                <a href="{{ request.url_for('login') }}">Account</a>
+            </div>
+        </div>
+    </footer>
+    <script src="{{ request.url_for('static', path='js/toast.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+{% block title %}Cart{% endblock %}
+{% block content %}
+<header class="page-hero page-hero--compact">
+    <div class="page-hero__inner">
+        <p class="eyebrow">Your bag</p>
+        <h1>Shopping cart</h1>
+        <p class="page-hero__lead">Review items, apply a promo code, then continue to payment.</p>
+    </div>
+</header>
+
+<div class="cart-layout">
+    <p id="displayValue" class="cart-summary" role="status"></p>
+
+    <div class="promo-card">
+        <form id="form2" class="promo-card__form">
+            <label for="promo" class="promo-card__label">Promo code (30% off)</label>
+            <p class="promo-card__hint">Try the demo code from your original build.</p>
+            <div class="promo-card__row">
+                <input id="promo" type="password" name="promo" class="input-text" placeholder="Enter promo code" autocomplete="off">
+                <input type="submit" class="btn btn-primary btn--inline" value="Apply">
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+    var checkoutUrl = "{{ request.url_for('checkout') }}";
+    var cartData1 = JSON.parse(localStorage.getItem("cart") || "[]");
+    var total = cartData1.reduce(function (sum, el) {
+        return sum + Number(el.price);
+    }, 0);
+    var length = cartData1.length;
+
+    document.querySelector("#form2").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var code = document.querySelector("#promo").value;
+        applyPromo(code);
+    });
+
+    function applyPromo(code) {
+        code = code.trim();
+        if (code === "subodh30") {
+            localStorage.setItem("userPromo", code);
+            showToast("30% discount applied", { variant: "success" });
+            document.querySelector("#form2").reset();
+        } else if (code === "") {
+            showToast("Please enter a promo code", { variant: "info" });
+        } else if (code !== "subodh30") {
+            showToast("Invalid promo code", { variant: "error" });
+        }
+        displayTotal(length, total);
+    }
+
+    total = displayTotal(length, total);
+
+    function displayTotal(length, total) {
+        var userPromo = localStorage.getItem("userPromo");
+        var t = total;
+        if (userPromo != null) {
+            t = (t * 70) / 100;
+        }
+        document.querySelector("#displayValue").innerText =
+            "You have " + length + " items in cart · Total Rs " + t;
+        return t;
+    }
+
+    var container = document.createElement("div");
+    container.setAttribute("id", "container");
+    container.className = "cart-grid";
+    document.querySelector(".cart-layout").append(container);
+
+    cartData1.forEach(function (el, index) {
+        var box = document.createElement("article");
+        box.className = "cart-line-card";
+
+        var img = document.createElement("img");
+        img.src = el.image_url;
+        img.alt = "";
+
+        var body = document.createElement("div");
+        body.className = "cart-line-card__body";
+
+        var name = document.createElement("p");
+        name.className = "cart-line-card__name";
+        name.textContent = el.name;
+
+        var pricebox = document.createElement("div");
+        pricebox.className = "cart-line-card__price";
+
+        var div1 = document.createElement("div");
+        var price = document.createElement("span");
+        price.className = "cart-line-card__amount";
+        price.textContent = el.price;
+        div1.append(price);
+
+        var div2 = document.createElement("div");
+        var striked = document.createElement("strike");
+        striked.textContent = el.strikedoffprice;
+        div2.append(striked);
+
+        pricebox.append(div1, div2);
+
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "btn btn-ghost btn--small";
+        btn.textContent = "Remove";
+        btn.addEventListener("click", function () {
+            removeItem(index);
+        });
+
+        body.append(name, pricebox, btn);
+        box.append(img, body);
+        document.querySelector("#container").append(box);
+    });
+
+    function removeItem(index) {
+        cartData1.splice(index, 1);
+        localStorage.setItem("cart", JSON.stringify(cartData1));
+        window.location.reload();
+    }
+
+    var payWrap = document.createElement("div");
+    payWrap.className = "cart-actions";
+    var button = document.createElement("button");
+    button.setAttribute("id", "checkuout");
+    button.type = "button";
+    button.className = "btn btn-primary btn--wide";
+    button.textContent = "Proceed to payment";
+    payWrap.append(button);
+    document.querySelector("main.page-main").append(payWrap);
+
+    document.querySelector("#checkuout").addEventListener("click", function (e) {
+        e.preventDefault();
+        var userPromo = localStorage.getItem("userPromo");
+        var finalTotal = total;
+        if (userPromo != null) {
+            finalTotal = (total * 70) / 100;
+        }
+        localStorage.setItem("total", finalTotal);
+        window.location.href = checkoutUrl;
+    });
+</script>
+{% endblock %}

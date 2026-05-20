@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Men{% endblock %}
+{% block content %}
+<header class="page-hero">
+    <div class="page-hero__inner">
+        <p class="eyebrow">Men’s collection</p>
+        <h1>Footwear &amp; activewear</h1>
+        <p class="page-hero__lead">Sort by price or name, narrow by brand, then add favourites to your cart.</p>
+    </div>
+</header>
+
+<div class="filters toolbar-filters">
+    <form method="get" action="{{ request.url_for('men') }}" class="toolbar-filters__form">
+        <label class="field-inline">
+            <span class="field-inline__label">Price</span>
+            <select name="sort_price" class="input-select" onchange="this.form.submit()" aria-label="Sort by price">
+                <option value="">Sort by price</option>
+                <option value="htl" {% if sort_price == 'htl' %}selected{% endif %}>High to low</option>
+                <option value="lth" {% if sort_price == 'lth' %}selected{% endif %}>Low to high</option>
+            </select>
+        </label>
+        <label class="field-inline">
+            <span class="field-inline__label">Name</span>
+            <select name="sort_name" class="input-select" onchange="this.form.submit()" aria-label="Sort by name">
+                <option value="">Sort by name</option>
+                <option value="asc" {% if sort_name == 'asc' %}selected{% endif %}>A → Z</option>
+                <option value="dec" {% if sort_name == 'dec' %}selected{% endif %}>Z → A</option>
+            </select>
+        </label>
+        <label class="field-inline">
+            <span class="field-inline__label">Brand</span>
+            <select name="brand" class="input-select" onchange="this.form.submit()" aria-label="Filter by brand">
+                <option value="">All brands</option>
+                {% for b in brands %}
+                <option value="{{ b }}" {% if brand_filter == b %}selected{% endif %}>{{ b }}</option>
+                {% endfor %}
+            </select>
+        </label>
+    </form>
+</div>
+
+<div id="container" class="product-grid">
+    {% for p in products %}
+    <article class="product-card">
+        <div class="product-card__media">
+            <img src="{{ p.image_url }}"
+                 alt=""
+                 loading="lazy"
+                 decoding="async"
+                 referrerpolicy="no-referrer"
+                 data-fallback="{{ request.url_for('static', path='img/product-placeholder.svg') }}"
+                 onerror="this.onerror=null;this.src=this.dataset.fallback">
+        </div>
+        <div class="product-card__body">
+            <p class="product-card__name">{{ p.name }}</p>
+            <p class="product-card__brand">{{ p.brand }}</p>
+            <div class="product-card__price-row">
+                <span class="product-card__price">{{ p.price }}</span>
+                <span class="product-card__was"><strike>{{ p.strikedoffprice }}</strike></span>
+            </div>
+        </div>
+        <button type="button" class="product-card__btn add-to-cart" data-product='{{ p.model_dump() | tojson }}'>Add to cart</button>
+    </article>
+    {% endfor %}
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ request.url_for('static', path='js/catalog.js') }}"></script>
+{% endblock %}

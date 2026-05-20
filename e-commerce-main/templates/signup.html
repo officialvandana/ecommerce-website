@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Sign up{% endblock %}
+{% block content %}
+<div class="auth-layout">
+    <div class="auth-card auth-card--wide">
+        <p class="eyebrow">Join the market</p>
+        <h1 class="auth-card__title">Create account</h1>
+        <p class="auth-card__subtitle">A few details — your data stays in this browser for the demo.</p>
+        <form id="form2" class="stack-form">
+            <label class="stack-form__field">
+                <span class="stack-form__label">Your name</span>
+                <input id="name" type="text" name="name" class="input-text" placeholder="Full name" autocomplete="name">
+            </label>
+            <label class="stack-form__field">
+                <span class="stack-form__label">Mobile number</span>
+                <input id="mobile" type="number" name="mobile" class="input-text" placeholder="10-digit mobile" autocomplete="tel">
+            </label>
+            <label class="stack-form__field">
+                <span class="stack-form__label">Email</span>
+                <input id="email" type="email" name="email" class="input-text" placeholder="you@example.com" autocomplete="email">
+            </label>
+            <label class="stack-form__field">
+                <span class="stack-form__label">Password</span>
+                <input id="pass" type="password" class="input-text" placeholder="Choose a password" autocomplete="new-password">
+            </label>
+            <input type="submit" class="btn btn-primary btn--wide" value="Sign up">
+        </form>
+        <p class="auth-card__footer">Already have an account? <a href="{{ request.url_for('login') }}">Sign in</a></p>
+    </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+    var loginUrl = "{{ request.url_for('login') }}";
+    document.querySelector("form").addEventListener("submit", signUpFun);
+    var userData = JSON.parse(localStorage.getItem("userCreds") || "[]");
+
+    function signUpFun(e) {
+        e.preventDefault();
+
+        var userObj = {
+            name: document.querySelector("#name").value,
+            mobile: document.querySelector("#mobile").value,
+            email: document.querySelector("#email").value,
+            password: document.querySelector("#pass").value,
+        };
+
+        if (
+            userObj.name === "" ||
+            userObj.mobile === "" ||
+            userObj.email === "" ||
+            userObj.password === ""
+        ) {
+            showToast("Please fill in all fields", { variant: "info" });
+        } else {
+            userData.push(userObj);
+            localStorage.setItem("userCreds", JSON.stringify(userData));
+            showToast("Account created", { variant: "success" });
+            document.querySelector("form").reset();
+            setTimeout(function () {
+                window.location.href = loginUrl;
+            }, 700);
+        }
+    }
+</script>
+{% endblock %}

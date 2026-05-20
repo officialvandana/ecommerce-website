@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Verify OTP{% endblock %}
+{% block content %}
+<div class="auth-layout">
+    <div class="auth-card">
+        <p class="eyebrow">Step 2 of 2</p>
+        <h1 class="auth-card__title">OTP verification</h1>
+        <p class="auth-card__subtitle">Enter the one-time code sent to <span class="muted">+91-******5544</span> (demo).</p>
+        <form id="form2" class="stack-form">
+            <label class="stack-form__field">
+                <span class="stack-form__label">One-time password</span>
+                <input id="otp" type="text" name="OTP" class="input-text input-text--otp" placeholder="••••" inputmode="numeric" autocomplete="one-time-code">
+            </label>
+            <p class="form-hint">Demo OTP: <strong>7827</strong></p>
+            <input id="sendOtp" type="submit" class="btn btn-primary btn--wide" value="Complete payment">
+        </form>
+    </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+    var homeUrl = "{{ request.url_for('home') }}";
+    document.querySelector("#form2").addEventListener("submit", procced);
+
+    function procced(e) {
+        e.preventDefault();
+        var otp = document.querySelector("#otp").value;
+
+        if (otp === "7827") {
+            showToast("Payment successful", { variant: "success" });
+            setTimeout(function () {
+                window.location.href = homeUrl;
+            }, 800);
+        } else {
+            showToast("Invalid OTP", { variant: "error" });
+            setTimeout(function () {
+                window.location.reload();
+            }, 1800);
+        }
+    }
+</script>
+{% endblock %}
